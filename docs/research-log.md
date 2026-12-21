@@ -1,0 +1,35 @@
+# Research log
+
+This is an append-only record of decisions, experiments, findings, and limitations. Distinguish plans and hypotheses from measured results.
+
+## Entry 001 — Research foundation
+
+**Status:** planned; no experiment executed.
+
+**Decision:** use a fictional education reimbursement review workflow as a reference workload, rather than building a commercial domain application. Use existing observability tooling before considering custom infrastructure.
+
+**Active question:** RQ-01 — What trace information is necessary to understand and reconstruct an AI-assisted decision?
+
+**Rationale:** a bounded policy workflow exposes both deterministic business-rule failures and semantic judgment failures while avoiding real sensitive data and domain-specific product complexity.
+
+**Next step:** implement a minimal workflow, run it locally with Phoenix instrumentation, and review the resulting traces.
+
+**Evidence/results:** none yet. All example outputs, targets, and metrics in the initial documents are proposals, not experimental results.
+
+## Entry template
+
+Copy this section for each experiment.
+
+- Date / experiment ID:
+- Research question:
+- Hypothesis:
+- Baseline and candidate:
+- Dataset version, sample count, and labeling method:
+- Code revision, model identifiers, prompt and policy versions:
+- Environment and dependency versions:
+- Procedure / commands:
+- Metrics and acceptance criteria:
+- Observed results (including negative results):
+- Artifacts and reproduction instructions:
+- Limitations / unknowns:
+- Decision and next action:
