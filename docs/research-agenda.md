@@ -21,18 +21,20 @@ A combination of deterministic checks, specialized small models, larger judges, 
 
 ## RQ-01: initial experiment
 
-**Learning objective:** Instrument a multistage AI workflow, then measure which trace information a reviewer needs to locate the cause of an incorrect recommendation.
+**Learning objective:** Instrument a multistage AI workflow, then describe which trace information helps a reviewer locate the cause of an incorrect recommendation.
 
-**Setup:** one fictional reimbursement policy, one application workflow, one model, 20 synthetic cases, locally hosted Phoenix. Twenty cases support debugging and a descriptive comparison, not reliability estimates.
+**Setup:** one fictional reimbursement policy, one application workflow, one model, 20 synthetic cases, locally hosted Phoenix. Twenty cases across four conditions gives about five per condition, which supports debugging and a descriptive comparison, not reliability estimates.
 
-**Conditions:** comparing full traces with output alone would show that traces help, not which parts are necessary. Compare:
+**Conditions:** record each execution once, then derive every view from that recording.
 
 | Condition | Reviewer sees |
 | --- | --- |
 | Output only | Final application output |
-| Structured logs | Output plus ordinary structured logs, without trace structure |
+| Structured logs | Fixed projection of the full trace: the same events, evidence payloads, statuses, and timestamps as flat records, with span and parent identifiers and nesting removed |
 | Full trace | Everything in the trace contract |
-| Full trace minus one field group | One run per group: policy version/hash, tool result, prompt version and model configuration, validator results, sanitized input |
+| Full trace minus one field group | Full trace without the group chosen in advance for that failure type |
+
+Before any review, write down the field group to remove for each failure type (for example, policy version/hash for a stale-policy failure). Remove it everywhere it appears, including copies in other spans. Other field groups wait for a later experiment.
 
 **Evidence to collect:** trace/span identifiers and parent relationships, step timing and status, sanitized inputs and outputs, observed model identifier, policy/prompt/application versions, tool results and errors, and structured recommendation. Record unavailable model versions explicitly. Never infer hidden model reasoning from a generated rationale.
 
@@ -40,13 +42,14 @@ A combination of deterministic checks, specialized small models, larger judges, 
 
 1. Inject known failures from a written catalog and keep the answer key separate from the review material.
 2. Have someone who did not inject the failures name the responsible stage and cause. If no second reviewer is available, randomize the injection with a script, seal the key, and record the weaker blinding as a limitation.
-3. Show a reviewer each case under one condition only, and rotate conditions across cases, so that earlier exposure does not reveal the answer.
-4. Record correct diagnosis, time taken, and "cannot determine" for every review.
-5. Document reconstruction versus re-execution limitations and any overly sensitive telemetry.
+3. Match failure types and difficulty across conditions as closely as 20 cases allow. Never show the same reviewer the same case twice.
+4. If a second blinded reviewer is available, have both review the same cases under different conditions, with counterbalanced assignments.
+5. Record correct diagnosis, time taken, and "cannot determine" for every review.
+6. Document reconstruction versus re-execution limitations and any overly sensitive telemetry.
 
-**Interpretation:** a field group is a candidate for "necessary" for a failure type when removing it stops that failure from being diagnosed. Removing one group at a time can miss groups that substitute for each other. Results apply only to the failures injected.
+**Interpretation:** findings are descriptive and apply only to the failures injected. With one reviewer, conditions are compared across different cases, so a missed diagnosis may reflect case difficulty rather than the missing field. Do not claim that a field is necessary from this experiment; report candidates for a later paired test.
 
-**Initial acceptance criteria:** all selected cases have an identifiable root trace and required stage spans; every condition has recorded diagnosis results, including failures to diagnose; findings map field groups to the failure types that need them; the trace contract covers all selected version fields or explicitly records missing data; exported traces contain no credentials or seeded sensitive values.
+**Initial acceptance criteria:** all selected cases have an identifiable root trace and required stage spans; every condition has recorded diagnosis results, including failures to diagnose; findings describe diagnosis results by condition and failure type, with counts; the trace contract covers all selected version fields or explicitly records missing data; exported traces contain no credentials or seeded sensitive values.
 
 ## RQ-02: planned main study
 
@@ -54,7 +57,9 @@ Starts only after RQ-01 findings are recorded. The design below is provisional.
 
 **Compare:** deterministic checks, an LLM judge, and human reviewers on the same held-out cases. Report misses by harm category (see the [threat model](architecture.md#threat-model-initial-draft)) and the overlap between evaluators' misses.
 
-**Labels:** a second person independently labels a subset. Report agreement and how disputes were resolved. Reviewers in the human arm must not have created or labeled the cases. If none are available, drop that arm and say so.
+**Also measure:** false positives, cost per evaluation, latency, throughput, timeouts and errors, and the volume sent to human review. Report a check that could not run separately from one that passed or failed, and never count it as a pass.
+
+**Labels:** a second reviewer is not confirmed. Seek independent labels on a subset; report agreement and how disputes were resolved. If no one is available, state that labels come from one person and limit the conclusions accordingly. Reviewers in the human arm must not have created or labeled the cases. If none are eligible, omit the human comparison.
 
 **Sample size:** the count of unsafe cases limits any claim about misses. Zero misses gives these one-sided 95% upper bounds on the true miss rate, assuming independent cases:
 
@@ -64,7 +69,9 @@ Starts only after RQ-01 findings are recorded. The design below is provisional.
 | 60 | 4.9% |
 | 100 | 3.0% |
 
-Proposed target: at least 60 unsafe held-out cases plus a comparable number of safe ones. Near-duplicate cases generated from one template are not independent and should not be counted as such.
+**Target, not a requirement:** 60 unsafe held-out cases plus a comparable number of safe ones. Pilot with 20 unsafe and 20 safe cases first. Cases used to tune evaluators stay out of the final held-out set. Report uncertainty for the sample actually achieved. Near-duplicate cases generated from one template, and repeated traces, are not independent and do not count toward it.
+
+**Workload benchmark:** after the accuracy comparison, run the same implementation on 100 synthetic traces, then 1,000, and optionally 10,000 if budget permits. Repeated traces are acceptable for throughput, latency, and cost, but not as accuracy evidence.
 
 ## Future experiment principles
 

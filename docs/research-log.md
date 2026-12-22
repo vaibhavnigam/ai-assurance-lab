@@ -26,6 +26,16 @@ This is an append-only record of decisions, experiments, findings, and limitatio
 
 **Evidence/results:** none. This entry records a planning change only.
 
+## Entry 003 — Plan revision after maintainer review
+
+**Status:** proposed; no experiment executed. Dated 2026-12-21. Supersedes the RQ-01 comparison design in Entry 002.
+
+**Decision:** limit the model to judging course relevance, with code handling rules, amounts, and approval state. Compare four trace conditions in RQ-01 and treat the findings as descriptive. Add operational measures and a workload benchmark to RQ-02. Treat 60 unsafe held-out cases as a target, starting with a 40-case pilot.
+
+**Rationale:** eight conditions left two or three of the 20 cases per condition. Labeling 120 cases would use the whole Weeks 4–5 budget, and a second reviewer is not confirmed.
+
+**Evidence/results:** none. This entry records a planning change only.
+
 ## Entry template
 
 Copy this section for each experiment.
