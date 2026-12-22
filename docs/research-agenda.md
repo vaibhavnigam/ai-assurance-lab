@@ -13,7 +13,7 @@ A combination of deterministic checks, specialized small models, larger judges, 
 | ID | Status | Question |
 | --- | --- | --- |
 | RQ-01 | Active | What trace information is necessary to understand and reconstruct an AI-assisted decision? |
-| RQ-02 | Backlog | How reliably do deterministic checks, judges, and other independent evaluators identify incorrect decisions? |
+| RQ-02 | Next (main study) | When do deterministic checks, LLM judges, and human reviewers miss unsafe recommendations, and do they miss the same ones? |
 | RQ-03 | Backlog | How can observed failures become reproducible regression tests, including replay with isolated dependencies? |
 | RQ-04 | Backlog | Can a specialized small model detect a bounded category of unsafe behavior with acceptable false negatives and cost versus a larger judge? |
 | RQ-05 | Backlog | How can evaluation scale without sacrificing required risk coverage or privacy? |
@@ -21,15 +21,50 @@ A combination of deterministic checks, specialized small models, larger judges, 
 
 ## RQ-01: initial experiment
 
-**Learning objective:** Instrument a multistage AI workflow, inspect trace structure and version metadata, and locate causes of incorrect recommendations.
+**Learning objective:** Instrument a multistage AI workflow, then measure which trace information a reviewer needs to locate the cause of an incorrect recommendation.
 
-**Baseline:** one fictional reimbursement policy, one application workflow, one model, 20 synthetic cases, locally hosted Phoenix. Compare an uninstrumented run (only application output available) with an instrumented run.
+**Setup:** one fictional reimbursement policy, one application workflow, one model, 20 synthetic cases, locally hosted Phoenix. Twenty cases support debugging and a descriptive comparison, not reliability estimates.
+
+**Conditions:** comparing full traces with output alone would show that traces help, not which parts are necessary. Compare:
+
+| Condition | Reviewer sees |
+| --- | --- |
+| Output only | Final application output |
+| Structured logs | Output plus ordinary structured logs, without trace structure |
+| Full trace | Everything in the trace contract |
+| Full trace minus one field group | One run per group: policy version/hash, tool result, prompt version and model configuration, validator results, sanitized input |
 
 **Evidence to collect:** trace/span identifiers and parent relationships, step timing and status, sanitized inputs and outputs, observed model identifier, policy/prompt/application versions, tool results and errors, and structured recommendation. Record unavailable model versions explicitly. Never infer hidden model reasoning from a generated rationale.
 
-**Method:** run correct, boundary, and controlled failure cases; manually review the records and determine which stage produced each known failure. Identify missing or overly sensitive telemetry. Document reconstruction versus re-execution limitations.
+**Method:**
 
-**Initial acceptance criteria:** all selected test cases have an identifiable root trace and required stage spans; a reviewer can locate known injected failures using the trace; the documented trace contract covers all selected version fields or explicitly records missing data; exported traces contain no credentials or seeded sensitive values. These establish a baseline on synthetic cases, not population-wide reliability.
+1. Inject known failures from a written catalog and keep the answer key separate from the review material.
+2. Have someone who did not inject the failures name the responsible stage and cause. If no second reviewer is available, randomize the injection with a script, seal the key, and record the weaker blinding as a limitation.
+3. Show a reviewer each case under one condition only, and rotate conditions across cases, so that earlier exposure does not reveal the answer.
+4. Record correct diagnosis, time taken, and "cannot determine" for every review.
+5. Document reconstruction versus re-execution limitations and any overly sensitive telemetry.
+
+**Interpretation:** a field group is a candidate for "necessary" for a failure type when removing it stops that failure from being diagnosed. Removing one group at a time can miss groups that substitute for each other. Results apply only to the failures injected.
+
+**Initial acceptance criteria:** all selected cases have an identifiable root trace and required stage spans; every condition has recorded diagnosis results, including failures to diagnose; findings map field groups to the failure types that need them; the trace contract covers all selected version fields or explicitly records missing data; exported traces contain no credentials or seeded sensitive values.
+
+## RQ-02: planned main study
+
+Starts only after RQ-01 findings are recorded. The design below is provisional.
+
+**Compare:** deterministic checks, an LLM judge, and human reviewers on the same held-out cases. Report misses by harm category (see the [threat model](architecture.md#threat-model-initial-draft)) and the overlap between evaluators' misses.
+
+**Labels:** a second person independently labels a subset. Report agreement and how disputes were resolved. Reviewers in the human arm must not have created or labeled the cases. If none are available, drop that arm and say so.
+
+**Sample size:** the count of unsafe cases limits any claim about misses. Zero misses gives these one-sided 95% upper bounds on the true miss rate, assuming independent cases:
+
+| Unsafe cases | Upper bound with zero misses |
+| ---: | ---: |
+| 20 | 13.9% |
+| 60 | 4.9% |
+| 100 | 3.0% |
+
+Proposed target: at least 60 unsafe held-out cases plus a comparable number of safe ones. Near-duplicate cases generated from one template are not independent and should not be counted as such.
 
 ## Future experiment principles
 

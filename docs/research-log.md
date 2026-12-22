@@ -16,6 +16,16 @@ This is an append-only record of decisions, experiments, findings, and limitatio
 
 **Evidence/results:** none yet. All example outputs, targets, and metrics in the initial documents are proposals, not experimental results.
 
+## Entry 002 — Plan revision
+
+**Status:** proposed; no experiment executed. Dated 2026-12-21.
+
+**Decision:** test RQ-01 by removing one trace field group at a time, make RQ-02 the main study, add a threat model, and defer Quail, small models, replay infrastructure, and release gates.
+
+**Rationale:** comparing full traces with output alone cannot show which fields are necessary. The earlier first four weeks also spanned several research questions, and 20 cases are too few to estimate evaluator miss rates.
+
+**Evidence/results:** none. This entry records a planning change only.
+
 ## Entry template
 
 Copy this section for each experiment.
