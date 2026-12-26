@@ -1,0 +1,18 @@
+[project]
+name = "ai-assurance-lab"
+version = "0.0.0"
+description = "Research testbed for AI decision traceability (synthetic data only)."
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets tests import top-level packages such as `applications.reimbursement`.
+pythonpath = ["."]
