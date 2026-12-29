@@ -1,0 +1,8 @@
+{
+  "application_id": "APP-001",
+  "employee_ref": "EMP-001",
+  "course_description": "Foundations of Data Engineering: a 10-week online course covering data pipelines, warehousing and workflow orchestration.",
+  "course_cost_cents": 120000,
+  "payment_evidence_ref": "PAY-001",
+  "policy_version": "v1"
+}

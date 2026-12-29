@@ -1,0 +1,5 @@
+{
+  "relevance": "relevant",
+  "evidence_refs": ["GOAL-1"],
+  "rationale": "The course covers data pipelines and workflow orchestration, which supports the documented goal GOAL-1 to build data engineering skills."
+}

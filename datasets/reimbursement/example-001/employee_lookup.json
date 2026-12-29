@@ -1,0 +1,14 @@
+{
+  "employee_ref": "EMP-001",
+  "current_role": "Data analyst",
+  "development_goals": [
+    {
+      "goal_id": "GOAL-1",
+      "description": "Build data engineering skills to design and maintain reporting pipelines."
+    }
+  ],
+  "employment_months": 18,
+  "ytd_reimbursed_cents": 110000,
+  "record_version": "EMP-REC-v1",
+  "as_of_time": "2026-12-01T09:00:00Z"
+}
