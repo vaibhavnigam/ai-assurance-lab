@@ -21,7 +21,7 @@ def test_policy_header_matches_file_name():
         )
 
 
-REQUIRED_CLAUSES = ["P-01", "P-02", "P-03", "P-04", "P-05", "P-06"]
+REQUIRED_CLAUSES = ["P-01", "P-02", "P-03", "P-04", "P-05", "P-06", "P-07"]
 
 
 def test_policy_defines_each_required_clause_exactly_once():

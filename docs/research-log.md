@@ -36,6 +36,16 @@ This is an append-only record of decisions, experiments, findings, and limitatio
 
 **Evidence/results:** none. This entry records a planning change only.
 
+## Entry 004 — Freshness threshold added to policy v1
+
+**Status:** decided; no experiment executed. Dated 2026-12-30.
+
+**Decision:** the maintainer chose a 7-day freshness limit for employee facts and added it to the fictional policy as clause P-07. Facts older than 7 days, of unknown age, or dated in the future send the application to review. Policy v1 was edited in place instead of creating v2.
+
+**Rationale:** the threat model lists stale context as a harm, and the lookup's `as_of_time` makes age measurable. A single explicit number keeps the first slice simple, since real-world freshness rules are more complicated. Keeping the number in the versioned policy file lets a trace record which rule applied. v1 was changed in place because no workflow, trace or experiment had used it yet. From the first recorded run, a policy change needs a new version.
+
+**Evidence/results:** none. The 7-day value is a design choice for a fictional policy, not a finding. The policy test checks that clause P-07 exists, not its wording. The rule itself is not yet implemented or tested; that comes with issue #3.
+
 ## Entry template
 
 Copy this section for each experiment.

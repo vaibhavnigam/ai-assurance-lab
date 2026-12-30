@@ -16,5 +16,6 @@ This policy is fictional and exists only as a research workload. It is not based
 | P-04 | Proof of payment is required; missing proof requires review. |
 | P-05 | No personal identifiers in the generated report; use opaque application references. |
 | P-06 | A human must approve final decisions; model output is always a draft. |
+| P-07 | Employee facts used for a decision must be no more than 7 days old when the application is reviewed; facts that are older, of unknown age, or dated in the future require review. |
 
 Hard business constraints are checked in application code, independently of the model. Missing or inconsistent facts must not be invented or silently replaced with defaults.
