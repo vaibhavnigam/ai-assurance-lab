@@ -1,6 +1,6 @@
 # Initial 90-day roadmap
 
-Status: proposed, subject to findings. Work sequentially; defer future stages rather than opening multiple projects. Target approximately 10 hours per week, about 130 hours in total. If started on 2026-12-21, day 90 is 2027-03-21.
+Status: proposed, subject to findings. Work sequentially; defer future stages rather than opening multiple projects. Target approximately 10 hours per week for this lab, about 130 hours in total, plus about 4 hours per week for separate leadership work that is not tracked in this repo (provisional; may change). If started on 2026-12-21, day 90 is 2027-03-21.
 
 ## Day-90 success
 
