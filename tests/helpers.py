@@ -1,5 +1,8 @@
 """Shared test helpers."""
+import json
 from pathlib import Path
+
+EXAMPLE_DIR = Path(__file__).resolve().parent.parent / "datasets" / "reimbursement" / "example-001"
 
 
 def read_front_matter(path: Path) -> dict[str, str]:
@@ -15,3 +18,8 @@ def read_front_matter(path: Path) -> dict[str, str]:
         key, _, value = line.partition(":")
         fields[key.strip()] = value.strip()
     return fields
+
+
+def load_example(name: str) -> dict:
+    """Load one file of the synthetic example case, for example "employee_lookup.json"."""
+    return json.loads((EXAMPLE_DIR / name).read_text(encoding="utf-8"))
