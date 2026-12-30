@@ -15,6 +15,8 @@ class ApplicationInput(BaseModel):
 
 
 class DevelopmentGoal(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     goal_id: str
     description: str
 

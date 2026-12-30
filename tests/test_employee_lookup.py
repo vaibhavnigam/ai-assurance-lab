@@ -110,3 +110,18 @@ def test_lookup_rejects_unknown_field():
     assert len(errors) == 1
     assert errors[0]["type"] == "extra_forbidden"
     assert errors[0]["loc"] == ("approved_amount_cents",)
+
+
+def test_lookup_rejects_unknown_field_inside_a_development_goal():
+    fields = valid_lookup_fields()
+    fields["development_goals"] = [
+        {"goal_id": "GOAL-1", "description": "Build data engineering skills", "approved": True}
+    ]
+
+    with pytest.raises(ValidationError) as excinfo:
+        EmployeeLookup(**fields)
+
+    errors = excinfo.value.errors()
+    assert len(errors) == 1
+    assert errors[0]["type"] == "extra_forbidden"
+    assert errors[0]["loc"] == ("development_goals", 0, "approved")
